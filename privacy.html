@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WardPad — Politique de confidentialité / Privacy policy</title>
+<style>
+:root{--c:#00f0ff;--m:#ff2bd6}
+body{margin:0;background:#07070f;color:#e8faff;font-family:system-ui,sans-serif;line-height:1.55;padding:24px 16px}
+main{max-width:780px;margin:0 auto}
+h1{color:var(--c);text-shadow:0 0 14px var(--c);letter-spacing:2px;margin:0 0 4px}
+h2{color:var(--m);margin:26px 0 6px;font-size:18px}
+a{color:var(--c)}
+.dim{color:#7d8aa5;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #243;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0d0d1c;color:var(--c)}
+.sw{float:right}.sw a{cursor:pointer;margin-left:10px}
+html[data-l=en] section[lang=fr],html:not([data-l=en]) section[lang=en]{display:none}
+</style></head><body><main>
+<div class="sw"><a onclick="L('fr')">Français</a><a onclick="L('en')">English</a></div>
+
+<section lang="fr">
+<h1>WARDPAD</h1>
+<div class="dim">Politique de confidentialité · version 1.1.0 · mise à jour : 05/12/2026</div>
+
+<h2>1. Qui est responsable ?</h2>
+<p>Éditeur : <b>Ward DJet Studio</b>. Contact : <a href="mailto:TON-EMAIL@exemple.com">TON-EMAIL@exemple.com</a>.<br>
+WardPad fonctionne <b>entièrement en local</b> : l'éditeur ne reçoit, ne stocke et ne voit <b>aucune</b> donnée. Les données restent sur ton PC et sur ton téléphone, qui sont sous ton contrôle.</p>
+
+<h2>2. Ce que fait l'application</h2>
+<p>WardPad transforme ton téléphone en manette. Le PC héberge un petit serveur sur ton réseau local ; le téléphone ouvre une page et envoie ses touches et gestes. WardPad les convertit en <b>frappes clavier et mouvements/clics de souris Windows</b> (fonction SendInput) tant qu'un téléphone est connecté. Tu peux tout arrêter à tout moment (bouton « Arrêt d'urgence », commande <code>panic</code>, ou en fermant WardPad).</p>
+
+<h2>3. Données traitées, finalité, durée</h2>
+<table>
+<tr><th>Donnée</th><th>Pourquoi</th><th>Où / combien de temps</th></tr>
+<tr><td>Adresse IP locale du téléphone (réseau privé)</td><td>Identifier la manette connectée, l'afficher sur la page de contrôle du PC</td><td>Mémoire du PC uniquement, jusqu'à la déconnexion. Affichée dans la console du PC, <b>jamais écrite sur disque</b>.</td></tr>
+<tr><td>Touches, sticks et gestes tactiles</td><td>Les convertir en clavier/souris</td><td>Mémoire uniquement, quelques millisecondes. Non enregistrés.</td></tr>
+<tr><td>Jeton de sécurité aléatoire (fichier <code>wardpad.token</code>)</td><td>Empêcher une personne du réseau de se connecter sans ton QR code</td><td>Dossier <code>%LOCALAPPDATA%\WardPad</code> du PC, jusqu'à désinstallation ou « Oublier ».</td></tr>
+<tr><td>Preuve de consentement (<code>wardpad.consent</code>)</td><td>Garder ton choix (RGPD art. 7)</td><td>Même dossier, jusqu'au retrait du consentement ou à la désinstallation.</td></tr>
+<tr><td>Identifiant aléatoire de manette et réglages (disposition, sensibilité…) dans le navigateur du téléphone (<code>localStorage</code>)</td><td>Retrouver ton numéro de joueur et tes réglages</td><td>Navigateur du téléphone, jusqu'à ce que tu l'effaces (bouton « Oublier mes données sur ce téléphone »).</td></tr>
+</table>
+<p><b>Ce que WardPad ne fait pas :</b> pas de compte, pas de cookie, pas de publicité, pas de statistiques, pas de pistage, pas de connexion à Internet, aucune donnée envoyée à l'éditeur ni à un tiers, aucun transfert hors de l'Union européenne, aucun code téléchargé à distance.</p>
+
+<h2>4. Base légale</h2>
+<p>Ton <b>consentement</b> (RGPD art. 6.1.a), demandé au premier lancement sur le PC et sur le téléphone avant toute connexion. Tu peux le retirer à tout moment, sans conséquence autre que l'arrêt du service.</p>
+
+<h2>5. Sécurité</h2>
+<ul>
+<li>Le serveur n'accepte que les connexions venant de ton <b>réseau privé</b> (adresses locales) ; les adresses Internet sont refusées.</li>
+<li>La page manette exige un <b>lien secret</b> (QR code) généré aléatoirement ; « Oublier / nouveau lien » le régénère.</li>
+<li>La page de contrôle et les commandes d'administration ne sont accessibles que depuis le PC lui-même, avec protection contre les requêtes venant d'autres sites web.</li>
+<li>La communication téléphone ↔ PC utilise HTTP/WebSocket sur ton réseau local, <b>non chiffré</b> : utilise un Wi-Fi de confiance (ton domicile, ton partage de connexion), pas un Wi-Fi public.</li>
+<li>Le pare-feu Windows n'est modifié qu'avec ton accord explicite (règle limitée au réseau privé et au sous-réseau local).</li>
+</ul>
+
+<h2>6. Tes droits (RGPD)</h2>
+<p>Accès, rectification, effacement, limitation, opposition, portabilité, retrait du consentement. Comme tout reste sur tes appareils, tu les exerces toi-même :</p>
+<ul>
+<li><b>Voir</b> : ouvre <code>%LOCALAPPDATA%\WardPad</code> (2 petits fichiers texte).</li>
+<li><b>Retirer le consentement</b> : page de contrôle → « Retirer mon consentement et quitter », ou commande <code>revoke</code>.</li>
+<li><b>Effacer</b> : « Oublier / nouveau lien » (jeton), « Désinstaller proprement » ou <code>WardPad.exe --uninstall</code> (jeton, consentement, règle de pare-feu). Sur le téléphone : « Oublier mes données sur ce téléphone ».</li>
+</ul>
+<p>Réclamation possible auprès de la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>) ou de ton autorité locale. Contact : <a href="mailto:TON-EMAIL@exemple.com">TON-EMAIL@exemple.com</a>.</p>
+
+<h2>7. Mineurs</h2>
+<p>WardPad ne collecte aucune donnée permettant d'identifier une personne et ne s'adresse pas spécifiquement aux enfants. Les moins de 15 ans utilisent l'application avec l'accord d'un parent.</p>
+
+<h2>8. Modifications</h2>
+<p>En cas de changement de cette politique, ton consentement sera redemandé au lancement suivant.</p>
+</section>
+
+<section lang="en">
+<h1>WARDPAD</h1>
+<div class="dim">Privacy policy · version 1.1.0 · updated: 05/12/2026</div>
+
+<h2>1. Who is responsible?</h2>
+<p>Publisher: <b>Ward DJet Studio</b>. Contact: <a href="mailto:TON-EMAIL@exemple.com">TON-EMAIL@exemple.com</a>.<br>
+WardPad runs <b>entirely locally</b>: the publisher receives, stores and sees <b>no</b> data. Everything stays on your PC and your phone.</p>
+
+<h2>2. What the app does</h2>
+<p>WardPad turns your phone into a game controller. The PC hosts a small server on your local network; the phone opens a web page and sends its buttons and gestures. WardPad converts them into <b>Windows keyboard presses and mouse moves/clicks</b> (SendInput) while a phone is connected. You can stop it anytime (“Emergency stop” button, <code>panic</code> command, or by closing WardPad).</p>
+
+<h2>3. Data processed, purpose, retention</h2>
+<table>
+<tr><th>Data</th><th>Purpose</th><th>Where / how long</th></tr>
+<tr><td>Phone's local IP address (private network)</td><td>Identify the connected controller and show it on the PC control page</td><td>PC memory only, until disconnection. Shown in the PC console, <b>never written to disk</b>.</td></tr>
+<tr><td>Buttons, sticks, touch gestures</td><td>Convert them to keyboard/mouse input</td><td>Memory only, a few milliseconds. Not recorded.</td></tr>
+<tr><td>Random security token (<code>wardpad.token</code>)</td><td>Prevent anyone on the network from connecting without your QR code</td><td><code>%LOCALAPPDATA%\WardPad</code> on the PC, until uninstall or “Forget”.</td></tr>
+<tr><td>Consent record (<code>wardpad.consent</code>)</td><td>Keep your choice (GDPR art. 7)</td><td>Same folder, until consent is withdrawn or the app is uninstalled.</td></tr>
+<tr><td>Random controller ID and settings (layout, sensitivity…) in the phone browser (<code>localStorage</code>)</td><td>Restore your player number and settings</td><td>Phone browser, until you clear it (“Forget my data on this phone” button).</td></tr>
+</table>
+<p><b>What WardPad does not do:</b> no account, no cookie, no ads, no analytics, no tracking, no Internet connection, nothing sent to the publisher or any third party, no transfer outside the EU, no remotely downloaded code.</p>
+
+<h2>4. Legal basis</h2>
+<p>Your <b>consent</b> (GDPR art. 6.1.a), requested at first launch on the PC and on the phone before any connection. You can withdraw it at any time; the only consequence is that the service stops.</p>
+
+<h2>5. Security</h2>
+<ul>
+<li>The server only accepts connections from your <b>private network</b> (local addresses); Internet addresses are refused.</li>
+<li>The controller page requires a randomly generated <b>secret link</b> (QR code); “Forget / new link” regenerates it.</li>
+<li>The control page and admin commands are only reachable from the PC itself, with protection against requests from other websites.</li>
+<li>Phone ↔ PC traffic uses HTTP/WebSocket on your local network, <b>unencrypted</b>: use a trusted Wi-Fi (home, phone hotspot), not a public one.</li>
+<li>The Windows Firewall is only modified with your explicit approval (rule limited to private networks and the local subnet).</li>
+</ul>
+
+<h2>6. Your rights (GDPR)</h2>
+<p>Access, rectification, erasure, restriction, objection, portability, withdrawal of consent. Since everything stays on your devices, you exercise them yourself:</p>
+<ul>
+<li><b>View</b>: open <code>%LOCALAPPDATA%\WardPad</code> (2 small text files).</li>
+<li><b>Withdraw consent</b>: control page → “Withdraw my consent and quit”, or the <code>revoke</code> command.</li>
+<li><b>Erase</b>: “Forget / new link” (token), “Clean uninstall” or <code>WardPad.exe --uninstall</code> (token, consent, firewall rule). On the phone: “Forget my data on this phone”.</li>
+</ul>
+<p>You may lodge a complaint with your data protection authority (e.g. CNIL, <a href="https://www.cnil.fr">cnil.fr</a>). Contact: <a href="mailto:TON-EMAIL@exemple.com">TON-EMAIL@exemple.com</a>.</p>
+
+<h2>7. Children</h2>
+<p>WardPad collects no data that identifies a person and is not specifically directed at children. Users under 15 should use it with a parent's permission.</p>
+
+<h2>8. Changes</h2>
+<p>If this policy changes, your consent will be requested again at the next launch.</p>
+</section>
+<script>
+function L(l){document.documentElement.setAttribute('data-l',l);document.documentElement.lang=l}
+L((new URLSearchParams(location.search).get('lang')||navigator.language||'fr').slice(0,2)==='en'?'en':'fr');
+</script>
+</main></body></html>
